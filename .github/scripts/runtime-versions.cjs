@@ -97,8 +97,11 @@ async function discover(
     version(candidate)
     next.npm = latest(data.npm, runtime, upgrade, [{ version: candidate }])
     if (next.npm !== data.npm) {
-      const metadata = await query(`https://registry.npmjs.org/npm/${next.npm}`)
-      if (metadata.version !== next.npm || !metadata.dist)
+      const releases = await query("https://registry.npmjs.org/npm", {
+        Accept: "application/vnd.npm.install-v1+json",
+      })
+      const metadata = releases.versions?.[next.npm]
+      if (metadata?.version !== next.npm || !metadata.dist)
         throw Error("Missing or mismatched npm release metadata")
       next.tool_downloads.npm = {
         url: metadata.dist.tarball,

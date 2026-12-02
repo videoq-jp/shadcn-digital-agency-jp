@@ -32,12 +32,12 @@ test("npm discovery preserves reviewed hashes and rejects spoofed distribution U
   const queried = []
   const query = async (url) => {
     queried.push(url)
-    return { version: next, dist: pin }
+    return { versions: { [next]: { version: next, dist: pin } } }
   }
   const found = await runtime.discover(data, "npm", false, query, { npm: next })
   assert.equal(found.npm, next)
   assert.equal(found.tool_downloads.npm.url, pin.tarball)
-  assert.deepEqual(queried, [`https://registry.npmjs.org/npm/${next}`])
+  assert.deepEqual(queried, ["https://registry.npmjs.org/npm"])
   pin.tarball = "https://evil.test/npm.tgz"
   await assert.rejects(
     runtime.discover(data, "npm", false, query, { npm: next })
@@ -179,7 +179,7 @@ test("Dependabot tool pins preserve release channels without searching registry 
       current,
       "npm",
       false,
-      async () => ({ version: "12.2.99", dist: {} }),
+      async () => ({ versions: { "12.2.1": { version: "12.2.99", dist: {} } } }),
       { npm: "12.2.1" }
     ),
     /mismatched/
