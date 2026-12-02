@@ -30,19 +30,30 @@ test("npm discovery preserves reviewed hashes and rejects spoofed distribution U
       integrity: data.tool_downloads.npm.integrity,
     }
   const queried = []
-  const query = async (url) => {
-    queried.push(url)
+  const query = async (url, headers) => {
+    queried.push({ url, headers })
     return { versions: { [next]: { version: next, dist: pin } } }
   }
   const found = await runtime.discover(data, "npm", false, query, { npm: next })
   assert.equal(found.npm, next)
   assert.equal(found.tool_downloads.npm.url, pin.tarball)
-  assert.deepEqual(queried, ["https://registry.npmjs.org/npm"])
+  assert.deepEqual(queried, [
+    {
+      url: "https://registry.npmjs.org/npm",
+      headers: { Accept: "application/vnd.npm.install-v1+json" },
+    },
+  ])
   pin.tarball = "https://evil.test/npm.tgz"
   await assert.rejects(
     runtime.discover(data, "npm", false, query, { npm: next })
   )
   assert.equal(data.npm, original)
+  await assert.rejects(
+    runtime.discover(data, "npm", false, async () => ({ versions: {} }), {
+      npm: next,
+    }),
+    /mismatched/
+  )
 })
 test("manifest rejects unsupported runtimes and generates only project pins", () => {
   for (const key of ["python", "pip", "uv", "images"])
