@@ -190,7 +190,9 @@ test("Dependabot tool pins preserve release channels without searching registry 
       current,
       "npm",
       false,
-      async () => ({ versions: { "12.2.1": { version: "12.2.99", dist: {} } } }),
+      async () => ({
+        versions: { "12.2.1": { version: "12.2.99", dist: {} } },
+      }),
       { npm: "12.2.1" }
     ),
     /mismatched/
