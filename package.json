@@ -56,8 +56,8 @@
     "postinstall": "npm run prepare:dependencies"
   },
   "dependencies": {
-    "@a2ui/react": "^0.16.1",
-    "@a2ui/web_core": "^0.16.1",
+    "@a2ui/react": "^0.17.0",
+    "@a2ui/web_core": "^0.17.0",
     "@internationalized/date": "^3.12.4",
     "@radix-ui/react-checkbox": "^1.4.3",
     "@radix-ui/react-radio-group": "^1.5.3",
@@ -66,7 +66,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "jsonrepair": "^3.15.0",
-    "react-aria-components": "^1.22.1",
+    "react-aria-components": "^1.23.0",
     "tailwind-merge": "^3.7.3",
     "zod": "4.6.7"
   },
@@ -92,7 +92,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0",
     "jsdom": "^31.0.1",
-    "lucide-react": "^1.84.0",
+    "lucide-react": "^1.88.0",
     "playwright": "^1.61.1",
     "prettier": "^3.10.2",
     "react": "^19.3.1",
@@ -104,6 +104,6 @@
     "vite": "^8.4.1",
     "vitest": "^5.1.2",
     "vitest-axe": "^0.1.0",
-    "wrangler": "^4.169.1"
+    "wrangler": "^4.171.0"
   }
 }
