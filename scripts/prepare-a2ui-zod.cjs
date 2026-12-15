@@ -1,4 +1,4 @@
-// A2UI 0.16.1 uses Zod 3 APIs. Keep the audited Zod 4 package and use its
+// A2UI 0.17.0 uses Zod 3 APIs. Keep the audited Zod 4 package and use its
 // official /v3 compatibility export until A2UI migrates its serializer.
 // Also backport fail-fast checks for oversized v3 arrays/sets: the v3 code
 // bundled in Zod 4 still otherwise traverses every rejected collection item.
@@ -15,13 +15,17 @@ function walk(dir, visit) {
 }
 let imports = 0
 for (const pkg of ["react", "web_core", "markdown-it"]) {
-  const dir = path.join(root, "@a2ui", pkg)
+  // @a2ui/markdown-it is nested under @a2ui/react since 0.17.0.
+  const dir =
+    pkg === "markdown-it"
+      ? path.join(root, "@a2ui", "react", "node_modules", "@a2ui", pkg)
+      : path.join(root, "@a2ui", pkg)
   const version = JSON.parse(
     fs.readFileSync(path.join(dir, "package.json"))
   ).version
   assert.equal(
     version,
-    pkg === "markdown-it" ? "0.2.4" : "0.16.1",
+    pkg === "markdown-it" ? "0.2.5" : "0.17.0",
     `Review Zod compatibility patch for @a2ui/${pkg}@${version}`
   )
   walk(dir, (file) => {
