@@ -1,7 +1,11 @@
 import { A2uiSurface } from "@a2ui/react"
-import { useEffect, useState } from "react"
+import { useEffect, useState, type ComponentProps } from "react"
 
 import type { DigitalAgencySession } from "@/lib/a2ui/session"
+
+// @a2ui/react bundles its own @a2ui/web_core copy; the models are structurally
+// identical at runtime, so bridge the duplicated nominal types here.
+type ReactSurface = ComponentProps<typeof A2uiSurface>["surface"]
 
 /** Renders current surfaces and subscribes to streamed creation/deletion. */
 export function DigitalAgencySurface({
@@ -26,6 +30,9 @@ export function DigitalAgencySurface({
   }, [processor])
 
   return surfaces.map((surface) => (
-    <A2uiSurface key={surface.id} surface={surface} />
+    <A2uiSurface
+      key={surface.id}
+      surface={surface as unknown as ReactSurface}
+    />
   ))
 }

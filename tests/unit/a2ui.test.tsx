@@ -1,3 +1,4 @@
+import type { ComponentProps } from "react"
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { A2uiSurface } from "@a2ui/react"
 import { Catalog } from "@a2ui/web_core"
@@ -25,7 +26,13 @@ describe("Digital Agency A2UI integration", () => {
   it("renders existing components, binds local edits, and resolves current values into actions", async () => {
     const { processor, onAction } = setup()
     const surface = processor.model.getSurface("application")!
-    const { container } = render(<A2uiSurface surface={surface} />)
+    const { container } = render(
+      <A2uiSurface
+        surface={
+          surface as unknown as ComponentProps<typeof A2uiSurface>["surface"]
+        }
+      />
+    )
     expect(container.querySelector('[data-slot="input"]')).toBeInTheDocument()
     expect(container.querySelector('[data-slot="button"]')).toBeInTheDocument()
     fireEvent.change(screen.getByLabelText("氏名（必須）"), {
