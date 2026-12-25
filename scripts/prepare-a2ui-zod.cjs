@@ -1,4 +1,4 @@
-// A2UI 0.17.0 uses Zod 3 APIs. Keep the audited Zod 4 package and use its
+// A2UI 0.17.x/0.18.x use Zod 3 APIs. Keep the audited Zod 4 package and use its
 // official /v3 compatibility export until A2UI migrates its serializer.
 // Also backport fail-fast checks for oversized v3 arrays/sets: the v3 code
 // bundled in Zod 4 still otherwise traverses every rejected collection item.
@@ -17,7 +17,7 @@ let imports = 0
 // @a2ui/react 0.17.1 nests its own @a2ui/web_core 0.18.0 and markdown-it 0.2.6.
 const targets = [
   [["react"], "0.17.1"],
-  [["web_core"], "0.17.0"],
+  [["web_core"], "0.18.0"],
   [["react", "node_modules", "@a2ui", "web_core"], "0.18.0"],
   [["react", "node_modules", "@a2ui", "markdown-it"], "0.2.6"],
 ]
