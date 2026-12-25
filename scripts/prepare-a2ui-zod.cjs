@@ -14,24 +14,22 @@ function walk(dir, visit) {
   }
 }
 let imports = 0
-for (const pkg of ["react", "web_core", "markdown-it"]) {
-  // @a2ui/markdown-it is nested under @a2ui/react since 0.17.0.
-  const dir =
-    pkg === "markdown-it"
-      ? path.join(root, "@a2ui", "react", "node_modules", "@a2ui", pkg)
-      : path.join(root, "@a2ui", pkg)
+// @a2ui/react 0.17.1 nests its own @a2ui/web_core 0.18.0 and markdown-it 0.2.6.
+const targets = [
+  [["react"], "0.17.1"],
+  [["web_core"], "0.18.0"],
+  [["react", "node_modules", "@a2ui", "web_core"], "0.18.0"],
+  [["react", "node_modules", "@a2ui", "markdown-it"], "0.2.6"],
+]
+for (const [segments, expected] of targets) {
+  const dir = path.join(root, "@a2ui", ...segments)
   const version = JSON.parse(
     fs.readFileSync(path.join(dir, "package.json"))
   ).version
-  const expected = {
-    react: "0.17.0",
-    web_core: "0.18.0",
-    "markdown-it": "0.2.5",
-  }
   assert.equal(
     version,
-    expected[pkg],
-    `Review Zod compatibility patch for @a2ui/${pkg}@${version}`
+    expected,
+    `Review Zod compatibility patch for @a2ui/${segments.join("/")}@${version}`
   )
   walk(dir, (file) => {
     if (!/\.(?:[cm]?js|[cm]?ts)$/.test(file)) return
