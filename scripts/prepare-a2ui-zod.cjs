@@ -14,15 +14,17 @@ function walk(dir, visit) {
   }
 }
 let imports = 0
-// @a2ui/react 0.17.1 nests its own @a2ui/web_core 0.18.0 and markdown-it 0.2.6.
+// @a2ui/react 0.17.1 nests markdown-it 0.2.6. Its web_core 0.18.0 is nested
+// only when npm cannot dedupe it against the top-level copy, so it is optional.
 const targets = [
   [["react"], "0.17.1"],
   [["web_core"], "0.18.0"],
-  [["react", "node_modules", "@a2ui", "web_core"], "0.18.0"],
+  [["react", "node_modules", "@a2ui", "web_core"], "0.18.0", true],
   [["react", "node_modules", "@a2ui", "markdown-it"], "0.2.6"],
 ]
-for (const [segments, expected] of targets) {
+for (const [segments, expected, optional] of targets) {
   const dir = path.join(root, "@a2ui", ...segments)
+  if (optional && !fs.existsSync(dir)) continue
   const version = JSON.parse(
     fs.readFileSync(path.join(dir, "package.json"))
   ).version

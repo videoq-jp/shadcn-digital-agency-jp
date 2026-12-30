@@ -4,10 +4,7 @@ import { fileURLToPath } from "node:url"
 
 const a2uiWebCore = (path: string) =>
   fileURLToPath(
-    new URL(
-      `./node_modules/@a2ui/react/node_modules/@a2ui/web_core/${path}`,
-      import.meta.url
-    )
+    new URL(`./node_modules/@a2ui/web_core/${path}`, import.meta.url)
   )
 
 export default defineConfig({
