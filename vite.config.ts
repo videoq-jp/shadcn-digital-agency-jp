@@ -7,7 +7,7 @@ import { codexA2uiPlugin } from "./scripts/a2ui/plugin"
 const a2uiWebCore = (path: string) =>
   fileURLToPath(
     new URL(
-      `./node_modules/@a2ui/react/node_modules/@a2ui/web_core/${path}`,
+      `./node_modules/@a2ui/web_core/${path}`,
       import.meta.url
     )
   )

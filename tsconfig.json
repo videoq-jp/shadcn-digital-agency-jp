@@ -23,10 +23,10 @@
     "paths": {
       "@/*": ["./src/*"],
       "@a2ui/web_core": [
-        "./node_modules/@a2ui/react/node_modules/@a2ui/web_core/src/index.d.ts"
+        "./node_modules/@a2ui/web_core/src/index.d.ts"
       ],
       "@a2ui/web_core/*": [
-        "./node_modules/@a2ui/react/node_modules/@a2ui/web_core/src/*"
+        "./node_modules/@a2ui/web_core/src/*"
       ]
     }
   },
